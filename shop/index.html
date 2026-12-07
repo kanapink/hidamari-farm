@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ひだまり農園 | 直売所・農園</title>
+<meta name="description" content="【ひだまり農園の紹介文（120字程度）に差し替え】">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<div class="page">
+
+  <!-- 野菜のイラスト（装飾）。<use> で各所から参照 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <g id="tomato"><circle cx="50" cy="58" r="34" fill="#E8573F"/><path d="M50 26 L40 14 L50 20 L60 14 Z M30 30 L50 24 L70 30 L50 36 Z" fill="#4C8A3A"/><circle cx="38" cy="50" r="6" fill="#fff" opacity=".35"/></g>
+    <g id="carrot"><path d="M38 30 Q50 20 62 30 L54 92 Q50 98 46 92 Z" fill="#F08A24"/><path d="M42 48h10M44 64h8M46 78h5" stroke="#C96A12" stroke-width="3" stroke-linecap="round"/><path d="M50 26 Q40 6 34 8 M50 26 Q50 2 50 2 M50 26 Q60 6 66 8" stroke="#4C8A3A" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+    <g id="leaf"><path d="M10 80 Q10 10 80 10 Q90 80 20 90 Z" fill="#7BB35A"/><path d="M14 86 Q45 50 74 18" stroke="#3F6B2F" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    <g id="eggplant"><path d="M60 18 Q92 40 70 80 Q55 98 38 86 Q22 70 40 42 Q48 30 60 18Z" fill="#6B3F8F"/><path d="M52 24 L66 12 L74 24 L62 30Z" fill="#4C8A3A"/><ellipse cx="52" cy="54" rx="4" ry="12" fill="#fff" opacity=".2" transform="rotate(25 52 54)"/></g>
+  </defs></svg>
+
+  <!-- 手前に浮かぶ野菜（端に寄せて配置） -->
+  <div class="motifs motifs--front" aria-hidden="true">
+      <div class="motif" data-sp="0.18" data-rt="0.05" style="left:4%;top:12%"><svg class="sway" width="168" height="168" viewBox="0 0 100 100" aria-hidden="true"><use href="#tomato"/></svg></div>
+      <div class="motif" data-sp="0.32" data-rt="-0.04" style="right:5%;top:9%"><svg class="sway" width="154" height="182" viewBox="0 0 100 100" aria-hidden="true"><use href="#carrot"/></svg></div>
+      <div class="motif" data-sp="-0.12" data-rt="0.08" style="left:8%;top:28%"><svg class="sway" width="126" height="126" viewBox="0 0 100 100" aria-hidden="true"><use href="#leaf"/></svg></div>
+      <div class="motif" data-sp="0.25" data-rt="-0.06" style="right:7%;top:36%"><svg class="sway" width="154" height="154" viewBox="0 0 100 100" aria-hidden="true"><use href="#eggplant"/></svg></div>
+  </div>
+  <!-- コンテンツの奥に回る野菜（背景より上・文字やカードの後ろ） -->
+  <div class="motifs motifs--back" aria-hidden="true">
+      <div class="motif" data-sp="0.4" data-rt="0.07" style="left:3%;top:56%"><svg class="sway" width="140" height="140" viewBox="0 0 100 100" aria-hidden="true"><use href="#carrot"/></svg></div>
+      <div class="motif" data-sp="0.15" data-rt="-0.05" style="right:4%;top:71%"><svg class="sway" width="168" height="168" viewBox="0 0 100 100" aria-hidden="true"><use href="#tomato"/></svg></div>
+      <div class="motif" data-sp="-0.2" data-rt="0.1" style="left:6%;top:86%"><svg class="sway" width="112" height="112" viewBox="0 0 100 100" aria-hidden="true"><use href="#leaf"/></svg></div>
+      <div class="motif" data-sp="0.22" data-rt="-0.06" style="right:3%;top:19%"><svg class="sway" width="112" height="112" viewBox="0 0 100 100" aria-hidden="true"><use href="#leaf"/></svg></div>
+      <div class="motif" data-sp="0.3" data-rt="0.05" style="left:4%;top:45%"><svg class="sway" width="140" height="140" viewBox="0 0 100 100" aria-hidden="true"><use href="#eggplant"/></svg></div>
+      <div class="motif" data-sp="-0.15" data-rt="-0.08" style="right:5%;top:50%"><svg class="sway" width="126" height="126" viewBox="0 0 100 100" aria-hidden="true"><use href="#tomato"/></svg></div>
+      <div class="motif" data-sp="0.35" data-rt="0.06" style="right:6%;top:63%"><svg class="sway" width="126" height="126" viewBox="0 0 100 100" aria-hidden="true"><use href="#carrot"/></svg></div>
+      <div class="motif" data-sp="0.2" data-rt="-0.07" style="left:5%;top:78%"><svg class="sway" width="140" height="140" viewBox="0 0 100 100" aria-hidden="true"><use href="#tomato"/></svg></div>
+      <div class="motif" data-sp="-0.25" data-rt="0.09" style="right:4%;top:92%"><svg class="sway" width="126" height="126" viewBox="0 0 100 100" aria-hidden="true"><use href="#eggplant"/></svg></div>
+      <div class="motif" data-sp="0.3" data-rt="0.06" style="left:38%;top:41%"><svg class="sway" width="140" height="140" viewBox="0 0 100 100" aria-hidden="true"><use href="#tomato"/></svg></div>
+      <div class="motif" data-sp="-0.3" data-rt="-0.05" style="left:62%;top:67%"><svg class="sway" width="140" height="140" viewBox="0 0 100 100" aria-hidden="true"><use href="#carrot"/></svg></div>
+      <div class="motif" data-sp="0.35" data-rt="0.08" style="left:20%;top:58%"><svg class="sway" width="126" height="126" viewBox="0 0 100 100" aria-hidden="true"><use href="#leaf"/></svg></div>
+  </div>
+
+  <header class="site-header">
+    <a href="../" class="logo"><svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#F2A93B"/><path d="M30 70 Q30 40 60 32 Q64 62 36 72Z" fill="#4C8A3A"/></svg>ひだまり農園</a>
+    <input type="checkbox" id="mn" class="mn-t" aria-label="メニューを開閉">
+    <label for="mn" class="mn-b" aria-hidden="true"><span></span></label>
+    <nav class="gn" aria-label="メインメニュー">
+      <a class="gn-link" href="../about/">ひだまり農園について</a>
+      <a class="gn-link" href="../yasai/">野菜を知る</a>
+      <a class="gn-link" href="../products/">商品を知る</a>
+      <a class="gn-link" href="../shop/" aria-current="page">直売所・アクセス</a>
+      <a class="btn btn--accent" href="../contact/">お問い合わせ</a>
+    </nav>
+  </header>
+
+  <main>
+<section class="ab-head" aria-labelledby="sh1">
+<p class="rv">SHOP &amp; ACCESS</p>
+<h1 id="sh1" class="rv">直売所・アクセス</h1>
+</section>
+
+<section class="ab-sec ab-story" aria-labelledby="shint">
+<div class="ab-wrap">
+<h2 id="shint" class="ab-title rv" style="text-align:center">直売所の紹介</h2>
+<p class="ab-sub rv" style="text-align:center">ABOUT THE SHOP</p>
+<div class="sh-intro rv">
+<p><span class="ph">直売所では、</span><span class="ph">畑で採れたての野菜や手づくりの商品を、</span><span class="ph">毎日販売しています。</span></p>
+<p><span class="ph">野菜のおすすめの食べ方など、</span><span class="ph">気になることがあれば、</span><br class="pc-only-break"><span class="ph">どうぞお気軽にスタッフへお声がけください。</span></p>
+<p><span class="ph">新鮮な食材で作った日替わりのお惣菜も、</span><span class="ph">ご用意することがあります。</span><br class="pc-only-break"><span class="ph">販売のお知らせは、</span><span class="ph">Instagramで発信しています。</span></p>
+<!-- TODO: href を実際のInstagramアカウントURLに差し替え -->
+<a href="#" class="memo-sns" aria-label="Instagramで最新情報を見る"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>Instagramを見る</a>
+</div>
+<!-- 直売所の写真を自動で切り替えるスライドショー -->
+<div class="ss rv" role="group" aria-roledescription="スライドショー" aria-label="直売所の様子">
+<div class="ss-s" role="img" aria-label="直売所の全景"><img src="../images/shop_stall-overview.jpg" alt=""></div>
+<div class="ss-s" role="img" aria-label="直売所に並ぶ新鮮な野菜"><img src="../images/shop_fresh-produce.jpg" alt=""></div>
+<div class="ss-s" role="img" aria-label="手づくりのお惣菜"><img src="../images/shop_homemade-deli.jpg" alt=""></div>
+<div class="ss-s" role="img" aria-label="直売所のスタッフ"><img src="../images/shop_vendor-welcome.jpg" alt=""></div>
+<div class="ss-d" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+</div>
+</div>
+</section>
+
+<section class="ab-sec ab-awards" aria-labelledby="shac">
+<div class="ab-wrap" style="max-width:1100px">
+<h2 id="shac" class="ab-title rv">アクセス</h2>
+<p class="ab-sub rv">ACCESS</p>
+<div class="ac">
+<div class="rv">
+<dl>
+<dt>営業日</dt><dd>毎日（年末年始を除く）</dd>
+<dt>営業時間</dt><dd>9:00〜17:00（野菜がなくなり次第終了）</dd>
+<dt>住所</dt><dd>〒000-0000 ひなた県みどり市畑山町1丁目2番3号</dd>
+<dt>電話</dt><dd>000-0000-0000</dd>
+<dt>駐車場</dt><dd>10台（無料）</dd>
+<dt>アクセス</dt><dd>ひなた駅から車で約10分。お車の場合は、みどりICから約15分です。</dd>
+</dl>
+</div>
+<!-- TODO: Googleマップの埋め込みに差し替え -->
+<div class="ac-map rv" role="img" aria-label="地図の埋め込み予定エリア">【Googleマップ】</div>
+</div>
+</div>
+</section>
+
+<section class="ab-company" aria-labelledby="shcta" style="padding:88px 5vw;background:#3F6B2F;color:#fff;text-align:center">
+<h2 id="shcta" class="rv" style="margin:0 0 12px;font-size:30px">お問い合わせ</h2>
+<p class="rv" style="margin:0 0 28px">野菜や商品のこと、<br class="sp-only-break">卸売・お取引のご相談など、<br class="sp-only-break">お気軽にご連絡ください。</p>
+<div class="ct-btns rv">
+<!-- TODO: 電話番号・メールアドレスを実際のものに差し替え -->
+<a href="tel:000-0000-0000" class="btn" style="background:#F2A93B;color:#4A3426;min-height:56px;padding:0 32px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>電話をかける</a>
+<a href="mailto:info@example.com" class="btn" style="background:#fff;color:#2B4D1F;min-height:56px;padding:0 32px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>メールを送る</a>
+</div>
+<p class="ct-note rv">受付時間：9:00〜17:00（年末年始を除く）</p>
+</section>
+</main>
+
+  <button class="back-to-top" type="button" aria-label="ページトップへ戻る">↑</button>
+
+  <footer class="site-footer">
+    <div class="sns">
+      <!-- TODO: href を実際のアカウントURLに差し替え -->
+      <a href="#" aria-label="Instagram"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="#" aria-label="X"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2.5h3.3l-7.2 8.2 8.5 11.3h-6.7l-5.2-6.8-6 6.8H1.6l7.7-8.8L1.2 2.5H8l4.7 6.2 5.5-6.2zm-1.2 17.5h1.8L7.1 4.4H5.2L17 20z"/></svg></a>
+    </div>
+    <!-- TODO: ロゴ画像がある場合は <img src="images/logo.svg" alt="ひだまり農園"> に差し替え -->
+    <div class="footer-logo"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#F2A93B"/><path d="M30 70 Q30 40 60 32 Q64 62 36 72Z" fill="#7BB35A"/></svg>ひだまり農園</div>
+    <p class="footer-contact">電話：<a href="tel:0000000000">000-0000-0000</a><br>受付時間：9:00〜16:00（月曜定休）</p>
+    <p class="copyright">© ひだまり農園</p>
+  </footer>
+
+</div>
+<script src="../js/script.js"></script>
+</body>
+</html>
