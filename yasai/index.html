@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ひだまり農園 | 直売所・農園</title>
+<meta name="description" content="季節ごとに顔ぶれが変わる直売所。今夜のおかずに合う野菜を、畑から選んでみませんか。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="../css/garden.css">
+<link rel="stylesheet" href="../css/buttons.css"><style>/* 元写真の縦伸びを補正 */.garden .welcome img[src$="harvest-basket.jpg"]{aspect-ratio:1.85;object-fit:fill;height:auto;width:100%;max-height:none;border-radius:32px}@media(max-width:760px){.garden .welcome img[src$="harvest-basket.jpg"]{border-radius:22px}}</style></head>
+<body>
+<div class="page">
+
+  <!-- 野菜のイラスト（装飾）。<use> で各所から参照 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <g id="tomato"><circle cx="50" cy="58" r="34" fill="#E8573F"/><path d="M50 26 L40 14 L50 20 L60 14 Z M30 30 L50 24 L70 30 L50 36 Z" fill="#4C8A3A"/><circle cx="38" cy="50" r="6" fill="#fff" opacity=".35"/></g>
+    <g id="carrot"><path d="M38 30 Q50 20 62 30 L54 92 Q50 98 46 92 Z" fill="#F08A24"/><path d="M42 48h10M44 64h8M46 78h5" stroke="#C96A12" stroke-width="3" stroke-linecap="round"/><path d="M50 26 Q40 6 34 8 M50 26 Q50 2 50 2 M50 26 Q60 6 66 8" stroke="#4C8A3A" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+    <g id="leaf"><path d="M10 80 Q10 10 80 10 Q90 80 20 90 Z" fill="#7BB35A"/><path d="M14 86 Q45 50 74 18" stroke="#3F6B2F" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    <g id="eggplant"><path d="M60 18 Q92 40 70 80 Q55 98 38 86 Q22 70 40 42 Q48 30 60 18Z" fill="#6B3F8F"/><path d="M52 24 L66 12 L74 24 L62 30Z" fill="#4C8A3A"/><ellipse cx="52" cy="54" rx="4" ry="12" fill="#fff" opacity=".2" transform="rotate(25 52 54)"/></g>
+    <g id="ic-cabbage"><circle cx="50" cy="54" r="34" fill="#8FBF6A"/><path d="M50 22 Q30 50 50 86 M50 22 Q70 50 50 86 M18 52 Q50 62 82 52" stroke="#5E9A45" stroke-width="3" fill="none"/></g>
+    <g id="ic-spinach"><path d="M50 20 Q30 40 40 80 L50 86 L60 80 Q70 40 50 20Z" fill="#4C8A3A"/><path d="M30 30 Q14 50 36 78 Q38 50 30 30Z" fill="#7BB35A"/><path d="M70 30 Q86 50 64 78 Q62 50 70 30Z" fill="#7BB35A"/><path d="M46 80 L50 94 L54 80Z" fill="#E8573F"/></g>
+    <g id="ic-onion"><path d="M50 22 Q30 40 26 62 Q30 88 50 90 Q70 88 74 62 Q70 40 50 22Z" fill="#F3D9A4"/><path d="M50 22 Q42 55 50 90 M50 22 Q58 55 50 90" stroke="#D9B26A" stroke-width="3" fill="none"/><path d="M50 22 L48 8 M50 22 L54 10" stroke="#7BB35A" stroke-width="5" stroke-linecap="round"/></g>
+    <g id="ic-cucumber"><rect x="10" y="38" width="80" height="26" rx="13" fill="#4C8A3A" transform="rotate(-25 50 50)"/><circle cx="34" cy="58" r="2.5" fill="#A8D48A"/><circle cx="50" cy="50" r="2.5" fill="#A8D48A"/><circle cx="66" cy="42" r="2.5" fill="#A8D48A"/></g>
+    <g id="ic-corn"><path d="M50 14 Q70 30 66 64 Q62 90 50 92 Q38 90 34 64 Q30 30 50 14Z" fill="#F6C945"/><path d="M42 40h16M40 54h20M42 68h16M50 24v60" stroke="#D9A526" stroke-width="2.5" fill="none"/><path d="M50 94 Q18 80 24 40 Q40 70 50 94Z" fill="#7BB35A"/><path d="M50 94 Q82 80 76 40 Q60 70 50 94Z" fill="#4C8A3A"/></g>
+    <g id="ic-pumpkin"><ellipse cx="50" cy="58" rx="36" ry="28" fill="#F08A24"/><path d="M50 32 Q38 58 50 86 M50 32 Q62 58 50 86 M28 38 Q20 58 32 82 M72 38 Q80 58 68 82" stroke="#C96A12" stroke-width="3" fill="none"/><path d="M50 32 L50 16" stroke="#4C8A3A" stroke-width="6" stroke-linecap="round"/></g>
+    <g id="ic-potato"><path d="M14 62 Q20 34 54 36 Q90 40 84 66 Q70 84 36 78 Q14 74 14 62Z" fill="#9B4F7A"/><path d="M28 54 Q50 46 72 58 M34 68 Q52 64 66 70" stroke="#7A3A60" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    <g id="ic-daikon"><path d="M38 36 Q50 28 62 36 L56 92 Q50 98 44 92Z" fill="#F4F4EA" stroke="#CFCFB4" stroke-width="2"/><path d="M50 32 Q40 10 32 12 M50 32 Q50 6 50 6 M50 32 Q60 10 68 12" stroke="#4C8A3A" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+    <g id="ic-broccoli"><circle cx="34" cy="42" r="18" fill="#4C8A3A"/><circle cx="66" cy="42" r="18" fill="#4C8A3A"/><circle cx="50" cy="30" r="20" fill="#5E9A45"/><path d="M42 54 L58 54 L56 90 L44 90Z" fill="#A8D48A"/></g>
+  </defs></svg>
+
+  <!-- 手前に浮かぶ野菜（端に寄せて配置） -->
+  <header class="site-header">
+    <a href="../index.html" class="logo"><svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#F2A93B"/><path d="M30 70 Q30 40 60 32 Q64 62 36 72Z" fill="#4C8A3A"/></svg>ひだまり農園</a>
+    <input type="checkbox" id="mn" class="mn-t" aria-label="メニューを開閉">
+    <label for="mn" class="mn-b" aria-hidden="true"><span></span></label>
+    <nav class="gn" aria-label="メインメニュー">
+      <a class="gn-link" href="../about/index.html">ひだまり農園について</a>
+      <a class="gn-link" href="../yasai/index.html" aria-current="page">野菜を知る</a>
+      <a class="gn-link" href="../products/index.html">商品を知る</a>
+      <a class="gn-link" href="../shop/index.html">直売所・アクセス</a>
+      <a class="btn btn--accent" href="../contact/index.html">お問い合わせ</a>
+    </nav>
+  </header>
+
+  <main class="garden"><section class="welcome basket-intro"><div><h1>今夜の食卓に、<br>旬をひとつ。</h1><p>季節ごとに顔ぶれが変わる直売所。今夜のおかずに合う野菜を、畑から選んでみませんか。</p><a class="btn btn--accent" href="#calendar">収穫カレンダーを見る</a></div><img class="crop" src="../images/harvest-basket.jpg" alt="採れたての野菜のかご"></section><section class="story "><div class="inside"><h2>にんじんの甘み、ふた通り。</h2><div class="pair"><img class="crop" src="../images/carrot.jpg" alt="収穫したにんじん"><div><h3>焼いてほくほく、すりおろしてつぶつぶ。</h3><p>厚めの輪切りをじっくり焼けば、ほくほくのおかずに。すりおろすと、ドレッシングに残る小さな粒まで甘みを感じられます。</p><a class="btn btn--accent" href="../about/index.html">土づくりと温度管理の話</a></div></div></div></section><section class="story sage"><div class="inside"><h2>あと一品、どうしよう？</h2><div class="trio"><article><img class="crop" src="../images/tomato-bowl.jpg" alt="トマトの冷たい小鉢"><h3>トマトの冷たい小鉢</h3><p>くし形に切って冷やし、食べる直前ににんじんドレッシングを。</p></article><article><img class="crop" src="../images/yaki-nasu.jpg" alt="とろっと焼きなす"><h3>とろっと焼きなす</h3><p>皮に焼き目をつけてむき、温かいうちにかつお節をのせて。</p></article><article><img class="crop" src="../images/goma-ae.jpg" alt="ほうれん草のごまあえ"><h3>ほうれん草のごまあえ</h3><p>さっとゆでて水気を絞り、すりごまをたっぷり絡めます。</p></article></div></div></section><section class="story "><div class="inside"><h2><span id="calendar">収穫カレンダー</span></h2><div class="cal">
+<div class="cal-row s1"><div class="cal-season"><b>春</b><span>3〜5月</span></div><div class="cal-items"><div class="cal-item"><div class="cal-ico"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-cabbage"/></svg></div><b>キャベツ</b><span>3〜5月</span></div><div class="cal-item"><div class="cal-ico"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-spinach"/></svg></div><b>ほうれん草</b><span>3〜5月</span></div><div class="cal-item"><div class="cal-ico"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-onion"/></svg></div><b>玉ねぎ</b><span>5月</span></div></div></div>
+<div class="cal-row s2"><div class="cal-season"><b>夏</b><span>6〜8月</span></div><div class="cal-items"><div class="cal-item"><div class="cal-ico"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#tomato"/></svg></div><b>トマト</b><span>6〜8月</span></div><div class="cal-item"><div class="cal-ico"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#eggplant"/></svg></div><b>なす</b><span>7〜9月</span></div><div class="cal-item"><div class="cal-ico"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-cucumber"/></svg></div><b>きゅうり</b><span>6〜8月</span></div><div class="cal-item"><div class="cal-ico"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-corn"/></svg></div><b>とうもろこし</b><span>7〜8月</span></div></div></div>
+<div class="cal-row s3"><div class="cal-season"><b>秋</b><span>9〜11月</span></div><div class="cal-items"><div class="cal-item"><div class="cal-ico"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-pumpkin"/></svg></div><b>かぼちゃ</b><span>9〜10月</span></div><div class="cal-item"><div class="cal-ico"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-potato"/></svg></div><b>さつまいも</b><span>10〜11月</span></div><div class="cal-item"><div class="cal-ico"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#carrot"/></svg></div><b>にんじん</b><span>10〜12月</span></div></div></div>
+<div class="cal-row s4"><div class="cal-season"><b>冬</b><span>12〜2月</span></div><div class="cal-items"><div class="cal-item"><div class="cal-ico"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-daikon"/></svg></div><b>大根</b><span>11〜2月</span></div><div class="cal-item"><div class="cal-ico"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-broccoli"/></svg></div><b>ブロッコリー</b><span>11〜2月</span></div><div class="cal-item"><div class="cal-ico"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-spinach"/></svg></div><b>ほうれん草</b><span>11〜2月</span></div></div></div>
+<p class="cal-note">※ 収穫時期の目安です。天候により前後します。</p>
+</div></div></section><section class="story finish"><div class="inside"><h2>旬の野菜を見つけに。</h2><p>店頭に並ぶ野菜は、天候や収穫状況によって変わります。</p><a class="btn btn--accent" href="../shop/index.html">直売所への行き方を見る</a></div></section></main>
+
+  <button class="back-to-top" type="button" aria-label="ページトップへ戻る">上へ戻る</button>
+
+  <footer class="site-footer">
+    <div class="sns">
+      <!-- TODO: href を実際のアカウントURLに差し替え -->
+      <a href="#" aria-label="Instagram"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="#" aria-label="X"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2.5h3.3l-7.2 8.2 8.5 11.3h-6.7l-5.2-6.8-6 6.8H1.6l7.7-8.8L1.2 2.5H8l4.7 6.2 5.5-6.2zm-1.2 17.5h1.8L7.1 4.4H5.2L17 20z"/></svg></a>
+    </div>
+    <!-- TODO: ロゴ画像がある場合は <img src="images/logo.svg" alt="ひだまり農園"> に差し替え -->
+    <div class="footer-logo"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#F2A93B"/><path d="M30 70 Q30 40 60 32 Q64 62 36 72Z" fill="#7BB35A"/></svg>ひだまり農園</div>
+    <p class="footer-contact">電話：<a href="tel:0000000000">000-0000-0000</a><br>受付時間：9:00〜16:00（月曜定休）</p>
+    <p class="copyright">© ひだまり農園</p>
+  </footer>
+
+</div>
+<script src="../js/script.js"></script>
+<script src="../js/reveal.js"></script></body>
+</html>
+

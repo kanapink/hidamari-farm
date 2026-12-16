@@ -1,0 +1,726 @@
+/* ひだまり農園 トップページ スタイル
+   ブレークポイント: 960px(ナビ→ハンバーガー) / 860px / 760px(タブレット→スマホ) / 600px(小さいスマホ) */
+
+:root {
+  --cream: #FFF8E7;
+  --brown: #4A3426;
+  --green: #3F6B2F;
+  --green-dark: #2B4D1F;
+  --green-footer: #2F4F23;
+  --orange: #F2A93B;
+  --font: 'Zen Maru Gothic', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif;
+}
+
+/* ---------- ベース ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--brown); font-family: var(--font); line-height: 1.8; font-size: 16px; }
+a { color: var(--green); }
+a:hover { color: var(--green-dark); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.page { position: relative; overflow-x: clip; width: 100%; max-width: 100%; }
+main section > *, .site-footer { position: relative; z-index: 10; }
+
+/* ---------- ボタン ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 0; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease; }
+.btn:hover { transform: translateY(2px); box-shadow: 0 2px 0 rgba(74, 52, 38, .18); }
+.btn:active { transform: translateY(3px); box-shadow: none; }
+.btn--accent { background: var(--orange); color: var(--brown); }
+a.btn--accent:hover { color: var(--brown); }
+.btn--green { background: var(--green); color: #fff; }
+a.btn--green:hover { color: #fff; }
+.btn--lg { min-height: 56px; padding: 0 40px; }
+
+
+/* ---------- 野菜の装飾（浮かぶモチーフ） ----------
+   front = コンテンツの手前 / back = 背景より上・コンテンツより奥
+   位置は % 指定。動きは js/script.js が data-sp(速度) data-rt(回転) で制御 */
+.motifs { position: absolute; inset: 0; pointer-events: none; }
+.motifs--front { z-index: 20; }
+.motifs--back { z-index: 5; }
+.motif { position: absolute; }
+.motif svg { display: block; }
+.sway { animation: sway 6s ease-in-out infinite alternate; transform-origin: 50% 80%; }
+@keyframes sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+
+/* ---------- ヘッダー ---------- */
+.site-header { position: relative; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 5vw; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--brown); font-weight: 700; font-size: 22px; }
+.logo:hover { color: var(--brown); }
+.gn { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.gn-link { padding: 10px 14px; text-decoration: none; color: var(--brown); transition: color .18s ease, background-color .18s ease; }
+.gn-link:hover, .gn-link[aria-current="page"] { color: var(--green); }
+.gn .btn:hover { transform: none; box-shadow: none; background: var(--green); color: #fff; }
+.gn-link[aria-current="page"] { background: rgba(63, 107, 47, .09); border-radius: 999px; font-weight: 700; }
+.gn .btn[aria-current="page"] { color: var(--green-dark); box-shadow: inset 0 0 0 2px var(--green); }
+.gn .btn { min-height: 44px; }
+.mn-t { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.mn-b { display: none; margin-left: auto; width: 48px; height: 48px; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; }
+.mn-b span { display: block; width: 24px; height: 2px; background: var(--brown); box-shadow: 0 -8px 0 var(--brown), 0 8px 0 var(--brown); }
+.mn-t:focus-visible + .mn-b { outline: 3px solid var(--green); outline-offset: 3px; }
+
+/* ---------- FV ---------- */
+.hero { position: relative; min-height: 100vh; padding: 16px 0 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 80% 30%, #FFE9A8 0, var(--cream) 60%); }
+.hero__inner { width: min(1100px, 90vw); min-width: 0; }
+.hero__title { margin-bottom: 12px; text-align: center; font-size: clamp(30px, 5.4vw, 72px); line-height: 1.25; font-weight: 700; }
+.hero__title .line { display: block; }
+/* JSが一文字ずつ .ar(アーチ配置) > .ch(登場アニメ) に分割する */
+.ar { display: inline-block; }
+.ch { display: inline-block; opacity: 0; transform: translateY(.9em) rotate(6deg); animation: chIn 1.3s cubic-bezier(.2, .9, .3, 1.2) forwards; }
+@keyframes chIn { to { opacity: 1; transform: none; } }
+.hero__frame { position: relative; overflow: hidden; height: clamp(320px, 56vh, 660px); border-radius: 50% 50% 40px 40px / 32% 32% 40px 40px; background: linear-gradient(160deg, #CFE6B4, #8FBF6A); display: flex; align-items: center; justify-content: center; color: var(--green-dark); font-weight: 700; animation: frameIn 2.6s .3s cubic-bezier(.2, .8, .2, 1) both; }
+.hero__frame img { width: 100%; height: 100%; object-fit: cover; }
+@keyframes frameIn { from { clip-path: inset(35% 28% 0 28% round 40px); } to { clip-path: inset(0 0 0 0 round 40px); } }
+
+/* ---------- 共通セクション ---------- */
+.section { padding: 96px 5vw; }
+.section-title { margin-bottom: 40px; text-align: center; font-size: 30px; }
+
+/* スクロールで現れる要素（JS有効時のみ隠す） */
+.js .rv { opacity: 0; transform: translateY(32px); transition: opacity 1.5s ease, transform 1.5s ease; }
+.js .rv.in { opacity: 1; transform: none; }
+
+/* トップページ各セクション内の順番表示（アニメーション時間・移動量は共通設定を使用） */
+.about__photo.rv { transition-delay: .1s; }
+.about__body > .rv:nth-child(1) { transition-delay: 0s; }
+.about__body > .rv:nth-child(2) { transition-delay: .15s; }
+.about__body > .rv:nth-child(3) { transition-delay: .3s; }
+.about__body > .rv:nth-child(4) { transition-delay: .45s; }
+.vc > .vi:nth-child(1) { transition-delay: 0s; }
+.vc > .vi:nth-child(2) { transition-delay: .12s; }
+.vc > .vi:nth-child(3) { transition-delay: .24s; }
+.vc > .vi:nth-child(4) { transition-delay: .36s; }
+.vc > .vi:nth-child(5) { transition-delay: .48s; }
+.vc > .vi:nth-child(6) { transition-delay: .6s; }
+.veg__text > .rv:nth-child(1) { transition-delay: .72s; }
+.veg__text > .rv:nth-child(2) { transition-delay: .87s; }
+.veg__text > .rv:nth-child(3) { transition-delay: 1.02s; }
+.pg > article:nth-child(1) { transition-delay: .15s; }
+.pg > article:nth-child(2) { transition-delay: .6s; }
+.pg > article:nth-child(3) { transition-delay: 1.05s; }
+.products > .more.rv { transition-delay: 1.5s; }
+.shop__info > .rv:nth-child(1) { transition-delay: 0s; }
+.shop__info > .rv:nth-child(2) { transition-delay: .15s; }
+.shop__info > .rv:nth-child(3) { transition-delay: .3s; }
+.shop > .shop__map.rv { transition-delay: .45s; }
+.contact > .rv:nth-child(1) { transition-delay: 0s; }
+.contact > .rv:nth-child(2) { transition-delay: .15s; }
+.contact > .rv:nth-child(3) { transition-delay: .3s; }
+
+
+/* ---------- メッセージ ---------- */
+.about { position: relative; display: flex; flex-wrap: wrap; gap: 48px; justify-content: center; align-items: center; background: #fff; border-radius: 60px 60px 0 0; margin-top: -60px; }
+.about__photo { flex: 0 1 320px; aspect-ratio: 1; border-radius: 50%; background: #F7E3B0; display: flex; align-items: center; justify-content: center; font-weight: 700; overflow: hidden; }
+.about__body { flex: 1 1 400px; max-width: 580px; }
+.about__body h2 { margin-bottom: 16px; font-size: 30px; }
+.about__body p { margin-bottom: 16px; }
+.about__body p:last-of-type { margin-bottom: 24px; }
+
+/* ---------- 生産している野菜（コラージュ） ---------- */
+.vc { display: grid; grid-template-columns: repeat(12, 1fr); gap: 88px 32px; align-items: start; margin: 0 -5vw; }
+.vi { display: flex; align-items: center; justify-content: center; border-radius: 0; padding: 0; background: transparent; text-align: center; font-weight: 700; color: var(--brown); overflow: hidden; }
+.vi img { display: block; flex: none; width: 103%; height: 103%; object-fit: cover; }
+.v1 { grid-column: 1 / 5;  aspect-ratio: 4 / 5; border-radius: 0; }
+.v2 { grid-column: 6 / 9;  aspect-ratio: 1;     margin-top: 120px; }
+.v3 { grid-column: 10 / 13; aspect-ratio: 5 / 4; margin-top: 32px;  border-radius: 0; }
+.v4 { grid-column: 1 / 4;  aspect-ratio: 4 / 5; margin-top: 16px;  border-radius: 0; }
+.v4 img { width: 112%; height: 112%; }
+.v5 { grid-column: 5 / 8;  aspect-ratio: 1;     margin-top: 144px; }
+.v6 { grid-column: 9 / 13; aspect-ratio: 1;     border-radius: 0; }
+.veg__text { max-width: 640px; margin: 56px auto 0; text-align: center; }
+.veg__text h3 { margin-bottom: 12px; font-size: 22px; }
+.veg__text p { margin-bottom: 28px; }
+
+/* ---------- 加工品・商品 ---------- */
+.products { background: #F3EBD0; border-radius: 60px; }
+.pg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; align-items: start; max-width: 1100px; margin: 0 auto; }
+.product__img { aspect-ratio: 1; border-radius: 0; background: transparent; display: flex; align-items: center; justify-content: center; font-weight: 700; overflow: hidden; }
+.product__img img { display: block; flex: none; width: 103%; height: 103%; object-fit: cover; }
+.product__meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.product__meta > div { min-width: 0; }
+.product__meta h3 { margin-bottom: 4px; font-size: 20px; }
+.product__meta p { font-size: 15px; }
+.js .pg .rv { transform: translateY(90px); transition-duration: 1.8s; }
+.js .pg .rv.in { transform: none; }
+.arr { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 2px solid var(--green); border-radius: 50%; color: var(--green); text-decoration: none; font-size: 22px; transition: background .3s, color .3s; }
+.arr:hover { background: var(--green); color: #fff; }
+.more { margin-top: 40px; text-align: center; }
+
+/* ---------- 直売所・アクセス ---------- */
+.shop { display: flex; flex-wrap: nowrap; gap: clamp(12px, 3vw, 40px); justify-content: center; }
+.shop__info { flex: 1 1 0; min-width: 0; max-width: 520px; }
+.shop__info h2 { margin-bottom: 24px; font-size: 30px; }
+.shop__info dl { margin: 0 0 24px; display: grid; grid-template-columns: 7em 1fr; gap: 12px 8px; }
+.shop__info dt { font-weight: 700; }
+.shop__info dd { margin: 0; }
+.shop__map { flex: 1 1 0; min-width: 0; max-width: 560px; min-height: clamp(200px, 40vw, 300px); align-self: stretch; border-radius: 32px; background: #DCEBC8; display: flex; align-items: center; justify-content: center; font-weight: 700; overflow: hidden; }
+.shop__map iframe { width: 100%; height: 100%; border: 0; }
+
+/* ---------- お問い合わせ ---------- */
+.contact { padding: 88px 5vw; background: var(--green); color: #fff; border-radius: 60px 60px 0 0; text-align: center; }
+.contact h2 { margin-bottom: 12px; font-size: 30px; }
+.contact p { margin-bottom: 28px; }
+
+/* ---------- フッター ---------- */
+.site-footer { padding: 56px 5vw 40px; background: var(--green-footer); color: #fff; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
+.sns { display: flex; gap: 24px; align-items: center; }
+.sns a { color: #fff; display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center; }
+.sns a:hover { color: #fff; opacity: .8; }
+.footer-logo { display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 700; }
+.copyright { font-size: 14px; }
+.footer-contact { margin: -12px 0 0; line-height: 1.9; }
+.footer-contact a { color: inherit; text-decoration: none; }
+.footer-contact a:hover { text-decoration: underline; }
+.back-to-top { position: fixed; right: max(24px, 4vw); bottom: max(24px, 4vh); z-index: 60; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: var(--green); color: #fff; box-shadow: 0 4px 16px rgba(47, 79, 35, .28); font: inherit; font-size: 28px; line-height: 1; cursor: pointer; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease, background-color .2s ease, visibility .2s; }
+.back-to-top.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+.back-to-top:hover { background: var(--green-dark); }
+.back-to-top:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* ---------- レスポンシブ ---------- */
+@media (max-width: 960px) {
+  .mn-b { display: flex; }
+  .gn { display: none; position: absolute; top: 100%; left: 5vw; right: 5vw; z-index: 30; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-radius: 24px; padding: 8px; box-shadow: 0 12px 32px rgba(74, 52, 38, .18); }
+  .mn-t:checked ~ .gn { display: flex; }
+  .gn a { text-align: center; }
+  .gn .btn { margin-top: 8px; }
+}
+@media (max-width: 760px) {
+  .motif svg { width: 68px; height: 68px; }
+  .vc { grid-template-columns: repeat(6, 1fr); gap: 48px 16px; }
+  .v1 { grid-column: 1 / 5; }
+  .v2 { grid-column: 4 / 7; margin-top: 0; }
+  .v3 { grid-column: 1 / 4; }
+  .v4 { grid-column: 4 / 7; margin-top: 0; }
+  .v5 { grid-column: 1 / 6; margin-top: 0; }
+  .v6 { grid-column: 2 / 7; margin-top: 0; }
+  .v1, .v3, .v5 { border-radius: 0; }
+  .v2, .v4, .v6 { border-radius: 0; }
+  .pg { grid-template-columns: 1fr; max-width: min(100%, 280px); gap: 40px; }
+}
+@media (max-width: 600px) {
+  .hero__title { font-size: 6.1vw; }
+  .hero__frame { height: clamp(260px, 46vh, 420px); border-radius: 50% 50% 28px 28px / 26% 26% 28px 28px; }
+  .section, .contact { padding-top: 64px; padding-bottom: 64px; }
+  .section, .contact { border-top-left-radius: 32px; border-top-right-radius: 32px; }
+  .products { border-bottom-left-radius: 32px; border-bottom-right-radius: 32px; }
+  .about { margin-top: -32px; }
+  .section-title, .about__body h2, .shop__info h2, .contact h2 { font-size: 26px; }
+  .btn { padding: 0 22px; }
+  .btn--lg { padding: 0 32px; }
+  .pg { max-width: min(100%, 260px); }
+  .shop { flex-direction: column; gap: 32px; }
+  .shop__info, .shop__map { flex: none; max-width: none; width: 100%; }
+  .shop__map { min-height: 240px; }
+}
+
+/* ---------- 動きを減らす設定 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ch { animation: none; opacity: 1; transform: none; }
+  .js .rv, .js .pg .rv { opacity: 1; transform: none; transition: none; }
+  .sway, .hero__frame { animation: none; }
+  .btn, .gn-link, .back-to-top { transition: none; }
+}
+
+/* ================= 下層ページ（about / yasai / products / shop / contact） ================= */
+.ct-card [hidden]{display:none!important}
+.ab-wrap{max-width:1000px;margin:0 auto}
+.ab-head{padding:72px 5vw 96px;text-align:center;background:radial-gradient(circle at 80% 20%,#FFE9A8 0,#FFF8E7 60%)}
+.ab-head p{margin:0 0 8px;color:#3F6B2F;font-weight:700;letter-spacing:.2em;font-size:14px}
+.ab-head h1{margin:0;font-size:clamp(30px,5vw,52px);line-height:1.3}
+.ab-sec{padding:96px 5vw}
+.ab-title{margin:0 0 8px;font-size:30px}
+.ab-sub{margin:0 0 40px;color:#3F6B2F;font-weight:700;letter-spacing:.1em;font-size:14px}
+.ab-story{background:#fff;border-radius:60px 60px 0 0;margin-top:-40px;position:relative}
+.ab-cols{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.ab-text{flex:1 1 380px;min-width:0}
+.ab-text h3{margin:0 0 20px;font-size:24px;line-height:1.6}
+.ab-text p{margin:0 0 16px}
+.ab-ph{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:#4A3426;box-sizing:border-box}
+.ab-photos{flex:1 1 360px;min-width:0;position:relative;padding-bottom:60px}
+.ab-ph1{width:82%;aspect-ratio:4/5;border-radius:50% 50% 32px 32px / 28% 28% 32px 32px;background:#CFE6B4}
+.ab-ph2{position:absolute;right:0;bottom:0;width:48%;aspect-ratio:1;border-radius:28px;background:#F7D3A6;border:6px solid #fff}
+.ab-points{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.ab-point{padding:28px 24px;border-radius:28px;background:#FFF8E7}
+.ab-point b{display:block;margin-bottom:8px;font-size:18px;color:#3F6B2F}
+.ab-point p{margin:0;font-size:15px}
+.ab-awards{background:#FFF8E7}
+.ab-list{list-style:none;margin:0;padding:0;border-top:2px solid #E8DDB8}
+.ab-item{display:grid;grid-template-columns:8em 6em 1fr;gap:8px 20px;align-items:baseline;padding:24px 0;border-bottom:2px solid #E8DDB8}
+.ab-year{font-weight:700;font-size:18px}
+.ab-badge{justify-self:start;padding:2px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.ab-badge--a{background:#F2A93B;color:#4A3426}
+.ab-badge--m{background:#fff;color:#2B4D1F;border:2px solid #3F6B2F}
+.ab-item h3{margin:0 0 4px;font-size:18px}
+.ab-item p{margin:0;font-size:15px}
+.ab-company{background:#F3EBD0;border-radius:60px 60px 0 0}
+.ab-note{margin:0 0 32px;padding:12px 20px;border-radius:16px;background:#fff;border:2px dashed #C96A12;font-size:15px}
+.ab-dl{margin:0;display:grid;grid-template-columns:10em 1fr;background:#fff;border-radius:28px;overflow:hidden}
+.ab-dl dt{padding:18px 24px;font-weight:700;background:#E4EFC9;border-bottom:2px solid #fff}
+.ab-dl dd{margin:0;padding:18px 24px;border-bottom:2px solid #F3EBD0}
+.ab-dl dt:last-of-type,.ab-dl dd:last-of-type{border-bottom:0}
+@media (max-width:760px){.ab-points{grid-template-columns:1fr}
+.ab-item{grid-template-columns:1fr;gap:6px}}
+@media (max-width:600px){.ab-sec{padding:64px 5vw}
+.ab-head{padding:48px 5vw 72px}
+.ab-story,.ab-company{border-top-left-radius:32px;border-top-right-radius:32px}
+.ab-title{font-size:26px}
+.ab-dl{grid-template-columns:1fr}
+.ab-dl dt{border-bottom:0;padding-bottom:4px}
+.ab-dl dd{padding-top:4px}}
+
+.cal{display:flex;flex-direction:column;gap:20px}
+.cal-row{display:grid;grid-template-columns:160px 1fr;border-radius:32px;overflow:hidden;background:#fff;border:2px solid #F3EBD0}
+.cal-season{padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.cal-season b{font-size:30px;line-height:1.2}
+.cal-season span{font-size:13px;font-weight:700}
+.cal-items{display:flex;flex-wrap:wrap;gap:16px 12px;padding:24px 28px;align-items:flex-start;align-content:center}
+.cal-item{width:104px;text-align:center}
+.cal-ico{display:flex;align-items:center;justify-content:center;width:76px;height:76px;margin:0 auto 6px;border-radius:50%}
+.cal-ico svg{width:50px;height:50px}
+.cal-item b{display:block;font-size:15px;line-height:1.5}
+.cal-item span{font-size:12px;color:#6B5444}
+.s1 .cal-season{background:#CFE6B4}
+.s1 .cal-ico{background:#EAF4DD}
+.s2 .cal-season{background:#FBE8A8}
+.s2 .cal-ico{background:#FEF5D3}
+.s3 .cal-season{background:#F7D3A6}
+.s3 .cal-ico{background:#FCEBD6}
+.s4 .cal-season{background:#D5E3EF}
+.s4 .cal-ico{background:#EBF2F8}
+.cal-note{margin:24px 0 0;font-size:14px;color:#6B5444}
+.cu-sec{padding:96px 0 96px 5vw;background:#FFF8E7}
+.cu{display:flex;flex-wrap:wrap;align-items:center;gap:56px}
+.cu-photo{position:relative;flex:1 1 480px;min-width:0;max-width:780px;aspect-ratio:1/1.05;border-radius:32px;overflow:hidden;background:linear-gradient(160deg,#CFE6B4,#8FBF6A)}
+.cu-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.cu-text{flex:1 1 340px;min-width:0;max-width:520px;padding-right:5vw}
+.cu-no{display:block;font-size:20px;letter-spacing:.2em}
+.cu-slash{display:block;width:30px;height:2px;margin:24px 0;background:#4A3426;transform:rotate(30deg)}
+.cu-text h2{margin:0 0 24px;font-size:26px;line-height:1.7}
+.cu-text p{margin:0 0 16px}
+.cu-sub{width:62%;aspect-ratio:3/2;margin-top:32px;border-radius:20px;background:#F7D3A6;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:14px}
+@media (max-width:760px){.cu-sec{padding:64px 5vw}
+.cu-text{padding-right:0;max-width:none}
+.cu-photo{flex-basis:100%}}
+@media (max-width:600px){.cal-row{grid-template-columns:1fr}
+.cal-season{flex-direction:row;gap:12px;padding:14px}
+.cal-season b{font-size:24px}
+.cal-items{padding:20px 16px;gap:16px 0}
+.cal-item{width:33.33%}}
+
+.pd{display:flex;align-items:center;gap:56px}
+.pd:nth-child(even){flex-direction:row-reverse}
+.pd+.pd{margin-top:96px}
+.pd-img{position:relative;flex:1 1 50%;min-width:0;aspect-ratio:1;border-radius:36px;overflow:hidden;background:transparent}
+.pd-body{flex:1 1 50%;min-width:0}
+.pd-tag{display:inline-block;margin-bottom:12px;padding:2px 16px;border-radius:999px;font-size:13px;font-weight:700;background:#E4EFC9;color:#2B4D1F}
+.pd-body h2{margin:0 0 8px;font-size:clamp(26px,3.4vw,38px);line-height:1.4}
+.pd-lead{margin:0 0 16px;color:#3F6B2F;font-weight:700}
+.pd-body p{margin:0 0 20px}
+.pd-dl{margin:0;display:grid;grid-template-columns:6em 1fr;border-top:2px solid #F3EBD0}
+.pd-dl dt,.pd-dl dd{margin:0;padding:12px 0;border-bottom:2px solid #F3EBD0}
+.pd-dl dt{font-weight:700}
+.memo{max-width:1000px;margin:96px auto 0;padding:32px 40px;border-radius:32px;background:#FFF8E7;border:2px dashed #F2A93B;display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
+.memo-t{flex:1 1 360px;min-width:0}
+.memo-t b{display:block;margin-bottom:6px;color:#3F6B2F;letter-spacing:.1em;font-size:14px}
+.memo-t p{margin:0}
+.memo-sns{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px 0 16px;border-radius:999px;background:#3F6B2F;color:#fff;font-weight:700;text-decoration:none}
+a.memo-sns:hover{color:#fff;opacity:.9}
+.pd-img img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.pd,.pd:nth-child(even){flex-direction:column;align-items:stretch;gap:28px}
+.pd+.pd{margin-top:72px}
+.pd-img{flex:none;width:100%}
+.memo{padding:24px}}
+
+.ss{position:relative;aspect-ratio:16/9;max-width:1000px;margin:56px auto 0;border-radius:36px;overflow:hidden;background:#F3EBD0}
+.ss-s{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:#4A3426;opacity:0;animation:ssFade 12s infinite}
+.ss-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ss-s:nth-child(2){animation-delay:3s}
+.ss-s:nth-child(3){animation-delay:6s}
+.ss-s:nth-child(4){animation-delay:9s}
+@keyframes ssFade{0%{opacity:0}12.5%{opacity:1}25%{opacity:1}37.5%{opacity:0}100%{opacity:0}}
+.ss-d{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:10px;z-index:2}
+.ss-d span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(74,52,38,.25);animation:ssDot 12s infinite}
+.ss-d span:nth-child(2){animation-delay:3s}
+.ss-d span:nth-child(3){animation-delay:6s}
+.ss-d span:nth-child(4){animation-delay:9s}
+@keyframes ssDot{0%,25%{background:#fff;transform:scale(1.4)}25.1%,100%{background:rgba(255,255,255,.6);transform:none}}
+.ss:hover .ss-s,.ss:hover .ss-d span{animation-play-state:paused}
+.sh-intro{max-width:720px;margin:0 auto;text-align:center}
+.sh-intro p{margin:0 0 16px}
+.sh-intro .memo-sns{margin-top:12px}
+.ac{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
+.ac dl{margin:0 0 24px;display:grid;grid-template-columns:7em 1fr;gap:12px 8px}
+.ac dt{font-weight:700}
+.ac dd{margin:0}
+.ac-map{min-height:360px;border-radius:32px;background:#DCEBC8;display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden}
+.ct-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.ct-btns .btn{gap:10px}
+.ct-note{margin:20px 0 0;font-size:14px}
+@media (max-width:760px){.ac{grid-template-columns:1fr}
+.ac-map{min-height:260px}
+.ss{border-radius:24px}}
+@media (prefers-reduced-motion:reduce){.ss-s,.ss-d span{animation:none}
+.ss-s:first-child{opacity:1}
+.ss-d span:first-child{background:#fff;transform:scale(1.4)}}
+
+.tel{display:inline-flex;align-items:center;gap:16px;padding:16px 32px 16px 20px;border-radius:999px;background:#FFF8E7;border:2px solid #F2A93B;color:#2B4D1F;text-decoration:none;font-weight:700;font-size:clamp(26px,5vw,42px);line-height:1.2;letter-spacing:.04em}
+a.tel:hover{color:#2B4D1F;background:#FDEFC8}
+.tel i{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#F2A93B;color:#4A3426;flex:none}
+.hrs{max-width:560px;margin:32px auto 0;display:grid;grid-template-columns:8em 1fr;text-align:left;border-top:2px solid #F3EBD0}
+.hrs dt,.hrs dd{margin:0;padding:14px 4px;border-bottom:2px solid #F3EBD0}
+.hrs dt{font-weight:700}
+.ct-card{max-width:760px;margin:0 auto;padding:40px;border-radius:32px;background:#fff}
+.fld{margin-bottom:24px}
+.fld label{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-weight:700}
+.req,.opt{padding:1px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.req{background:#F2A93B;color:#4A3426}
+.opt{background:#EFEAD8;color:#6B5444}
+.fld input,.fld textarea{display:block;width:100%;box-sizing:border-box;min-height:52px;padding:12px 16px;border:2px solid #D9C9A0;border-radius:14px;background:#fff;color:#4A3426;font:inherit}
+.fld textarea{min-height:200px;resize:vertical}
+.fld input:focus-visible,.fld textarea:focus-visible{outline:3px solid #3F6B2F;outline-offset:2px;border-color:#3F6B2F}
+.fld small{display:block;margin-top:6px;font-size:13px;color:#6B5444}
+.notice{margin:8px 0 28px;padding:18px 22px;border-radius:16px;background:#FFF8E7;border:2px dashed #F2A93B;font-size:15px}
+.notice b{display:block;margin-bottom:6px;color:#3F6B2F}
+.notice ul{margin:0;padding-left:1.2em}
+.send{display:flex;justify-content:center}
+.send button{min-height:56px;padding:0 56px;border:0;border-radius:999px;background:#3F6B2F;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.send button:hover{background:#2B4D1F}
+.send button:focus-visible{outline:3px solid #3F6B2F;outline-offset:3px}
+.thanks{text-align:center;padding:24px 0}
+.thanks h3{margin:0 0 12px;font-size:24px;color:#2B4D1F}
+.thanks p{margin:0 0 24px}
+.thanks button{min-height:48px;padding:0 28px;border:2px solid #3F6B2F;border-radius:999px;background:#fff;color:#2B4D1F;font:inherit;font-weight:700;cursor:pointer}
+@media (max-width:600px){.ct-card{padding:24px 20px}
+.hrs{grid-template-columns:1fr}
+.hrs dt{border-bottom:0;padding-bottom:0}
+.tel{padding:12px 20px 12px 12px;gap:12px}
+.tel i{width:44px;height:44px}}
+
+/* ナビの現在地表示 */
+.gn .btn[aria-current]{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--green)}
+
+/* ひだまり農園について：ページ内コンテンツを上から順に表示 */
+.about-page .ab-head > p.rv { transition-delay: 0s; }
+.about-page .ab-head > h1.rv { transition-delay: .15s; }
+.about-page .ab-story .ab-wrap > .ab-title.rv { transition-delay: 0s; }
+.about-page .ab-story .ab-wrap > .ab-sub.rv { transition-delay: .15s; }
+.about-page .ab-story .ab-text > h3.rv { transition-delay: .3s; }
+.about-page .ab-story .ab-text > p.rv:nth-of-type(1) { transition-delay: .45s; }
+.about-page .ab-story .ab-text > p.rv:nth-of-type(2) { transition-delay: .6s; }
+.about-page .ab-story .ab-text > p.rv:nth-of-type(3) { transition-delay: .75s; }
+.about-page .ab-story .ab-photos.rv { transition-delay: .3s; }
+.about-page .ab-points > .ab-point:nth-child(1) { transition-delay: 0s; }
+.about-page .ab-points > .ab-point:nth-child(2) { transition-delay: .15s; }
+.about-page .ab-points > .ab-point:nth-child(3) { transition-delay: .3s; }
+.about-page .ab-awards .ab-title.rv { transition-delay: 0s; }
+.about-page .ab-awards .ab-sub.rv { transition-delay: .15s; }
+.about-page .ab-list > .ab-item:nth-child(1) { transition-delay: .3s; }
+.about-page .ab-list > .ab-item:nth-child(2) { transition-delay: .45s; }
+.about-page .ab-list > .ab-item:nth-child(3) { transition-delay: .6s; }
+.about-page .ab-list > .ab-item:nth-child(4) { transition-delay: .75s; }
+.about-page .ab-list > .ab-item:nth-child(5) { transition-delay: .9s; }
+.about-page .ab-company .ab-title.rv { transition-delay: 0s; }
+.about-page .ab-company .ab-sub.rv { transition-delay: .15s; }
+.about-page .ab-company .ab-dl.rv { transition-delay: .3s; }
+
+/* 野菜を知る：ページ内コンテンツを上から順に表示 */
+.yasai-page .ab-head > p.rv { transition-delay: 0s; }
+.yasai-page .ab-head > h1.rv { transition-delay: .15s; }
+.yasai-page .ab-story .ab-title.rv { transition-delay: 0s; }
+.yasai-page .ab-story .ab-sub.rv { transition-delay: .15s; }
+.yasai-page .cal.rv { transition-delay: .2s; }
+.yasai-page .cal > .cal-note { margin-top: 4px; }
+.yasai-page .cu-photo.rv { transition-delay: 0s; }
+.yasai-page .cu-text > h2.rv { transition-delay: .15s; }
+.yasai-page .cu-text > p.rv:nth-of-type(1) { transition-delay: .3s; }
+.yasai-page .cu-text > p.rv:nth-of-type(2) { transition-delay: .45s; }
+.yasai-page .cu-text > p.rv:nth-of-type(3) { transition-delay: .6s; }
+.yasai-page .cu-text > p.rv:nth-of-type(4) { transition-delay: .75s; }
+.yasai-page > .ab-company > h2.rv { transition-delay: 0s; }
+.yasai-page > .ab-company > p.rv { transition-delay: .15s; }
+.yasai-page > .ab-company > a.rv { transition-delay: .3s; }
+
+/* ---------- スマートフォン向けレイアウト（PCの指定は変更しない） ---------- */
+@media (max-width: 760px) {
+  body { font-size: 16px; line-height: 1.65; }
+  .page, main { width: 100%; max-width: 100%; min-width: 0; }
+
+  .site-header { padding-left: 20px; padding-right: 20px; gap: 8px 16px; }
+  .logo { font-size: 20px; }
+  .gn { left: 20px; right: 20px; }
+  .gn-link { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; padding: 10px 8px; }
+  .gn .btn { width: 100%; min-height: 48px; }
+
+  .hero { min-height: 100vh; min-height: 100svh; padding: 24px 0 48px; }
+  .hero__inner { width: calc(100% - 32px); }
+  .section, .contact, .ab-head, .ab-sec, .cu-sec, .site-footer { padding-left: 20px; padding-right: 20px; }
+  .section, .contact, .ab-sec { padding-top: 56px; padding-bottom: 56px; }
+  .ab-head { padding-top: 48px; padding-bottom: 64px; }
+  .ab-wrap { width: 100%; max-width: 100%; min-width: 0; }
+
+  .vc { margin-left: -20px; margin-right: -20px; }
+  .pg { width: 100%; max-width: 100%; grid-template-columns: 1fr; gap: 32px; }
+  .shop { flex-direction: column; gap: 24px; }
+  .shop__info, .shop__map { flex: none; width: 100%; max-width: none; min-width: 0; }
+  .shop__info dl { grid-template-columns: 6em minmax(0, 1fr); }
+  .shop__info dd { min-width: 0; overflow-wrap: anywhere; }
+  .cu-sec { padding-top: 56px; padding-bottom: 56px; }
+  .cu { gap: 32px; }
+  .cu-photo { flex-basis: 100%; width: 100%; }
+  .cu-text { max-width: none; padding-right: 0; }
+  .ab-cols { gap: 32px; }
+  .ab-points { gap: 16px; margin-top: 48px; }
+  .ab-item { padding: 18px 0; }
+  .ab-dl dt, .ab-dl dd { padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
+  .pd, .pd:nth-child(even) { flex-direction: column; align-items: stretch; gap: 24px; }
+  .pd + .pd { margin-top: 56px; }
+  .pd-img { width: 100%; max-width: 100%; }
+  .memo { width: 100%; max-width: 100%; margin-top: 56px; padding: 20px; gap: 16px; }
+  .memo-t { flex-basis: 100%; }
+  .ac { grid-template-columns: 1fr; gap: 24px; }
+  .ac-map { min-height: 240px; }
+  .ss { width: 100%; max-width: 100%; margin-top: 32px; }
+  .ct-card { width: 100%; max-width: 100%; padding: 24px 20px; }
+  .fld input, .fld textarea { width: 100%; min-width: 0; font-size: 16px; }
+  .send button, .thanks button { width: 100%; max-width: 343px; min-height: 48px; }
+  main section .btn { width: 100%; min-height: 48px; }
+  .btn--lg { min-height: 56px; }
+  .arr { min-width: 48px; min-height: 48px; }
+  .memo-sns { max-width: 100%; min-height: 48px; }
+  .site-footer { padding-top: 48px; padding-bottom: 32px; gap: 24px; }
+  .footer-logo { font-size: 24px; }
+  .back-to-top { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: 48px; height: 48px; }
+
+  .ab-company { padding: 56px 20px !important; }
+  .ab-company h2 { font-size: 24px !important; line-height: 1.35; }
+  .ab-company > p { font-size: 16px; line-height: 1.65; }
+  .ct-btns { flex-direction: column; align-items: center; gap: 12px; }
+  .ct-btns .btn { width: 100%; max-width: 343px; min-height: 56px; }
+}
+
+@media (max-width: 600px) {
+  .hero__title { font-size: clamp(24px, 6vw, 28px); line-height: 1.25; }
+  .hero__frame { height: auto; min-height: 0; aspect-ratio: 4 / 3; border-radius: 50% 50% 24px 24px / 28% 28% 24px 24px; }
+  .section-title, .about__body h2, .shop__info h2, .contact h2, .ab-title { font-size: 22px; line-height: 1.35; }
+  .ab-head h1 { font-size: 28px; line-height: 1.3; }
+  .ab-head p, .ab-sub { font-size: 12px; }
+  .ab-text h3, .veg__text h3, .product__meta h3 { font-size: 18px; line-height: 1.4; }
+  .ab-item h3 { font-size: 16px; line-height: 1.4; }
+  .ab-item p, .ab-point p, .product__meta p { font-size: 15px; }
+  .ab-story, .ab-company { border-top-left-radius: 32px; border-top-right-radius: 32px; }
+  .ab-dl { grid-template-columns: 1fr; }
+  .ab-dl dt { border-bottom: 0; padding-bottom: 4px; }
+  .ab-dl dd { padding-top: 4px; }
+  .ab-points > .ab-point { padding: 20px; }
+  .cal { gap: 16px; }
+  .cal-row { grid-template-columns: 1fr; border-radius: 24px; }
+  .cal-season { flex-direction: row; gap: 12px; padding: 14px; }
+  .cal-season b { font-size: 24px; }
+  .cal-items { padding: 20px 16px; gap: 16px 0; }
+  .cal-item { width: 33.33%; }
+  .cal-item b { font-size: 16px; }
+  .cal-item span { font-size: 12px; }
+  .cal-ico { width: 76px; height: 76px; }
+  .cu-text h2 { font-size: 22px; line-height: 1.4; }
+  .pd-body h2 { font-size: 24px; line-height: 1.35; }
+  .pd-dl { grid-template-columns: 6em minmax(0, 1fr); }
+  .pd-dl dd { min-width: 0; overflow-wrap: anywhere; }
+  .tel { width: 100%; max-width: 343px; min-height: 64px; justify-content: center; gap: 10px; padding: 10px 12px; font-size: 24px; }
+  .tel i { width: 44px; height: 44px; }
+  .hrs { grid-template-columns: 1fr; }
+  .hrs dt { border-bottom: 0; padding-bottom: 0; }
+  .notice { padding: 16px; font-size: 14px; }
+  .notice ul { padding-left: 1.1em; }
+  .req, .opt { font-size: 12px; }
+  .thanks h3 { font-size: 18px; line-height: 1.4; }
+  .footer-logo { font-size: 22px; }
+  .more { margin-top: 32px; }
+}
+
+/* ---------- SPタイポグラフィ（更新ルール） ---------- */
+@media (max-width: 760px) {
+  body { font-size: 14px; line-height: 1.4; }
+  h1, h2, h3 { line-height: 1.6; }
+  h1, .hero__title, .ab-head h1 { font-size: 24px; }
+  h2, .section-title, .about__body h2, .shop__info h2, .contact h2,
+  .ab-title, .cu-text h2, .pd-body h2 { font-size: 20px; line-height: 1.6; }
+  h3, .veg__text h3, .product__meta h3, .ab-text h3, .ab-item h3 { font-size: 16px; line-height: 1.6; }
+  .ab-company h2 { font-size: 20px !important; line-height: 1.6; }
+  .ab-head p, .ab-sub, .ab-badge, .ab-year, .pd-tag, .cal-season span,
+  .cal-item span, .cal-note, .ct-note, .req, .opt, .fld small, .copyright { font-size: 12px; }
+  .ab-item p, .ab-point p, .product__meta p, .notice { font-size: 14px; }
+  .cal-season b { font-size: 16px; line-height: 1.6; }
+  .cal-item b { font-size: 16px; line-height: 1.6; }
+  .tel { font-size: 18px; }
+  .footer-logo, .logo { font-size: 18px; }
+}
+
+/* ---------- SPトップFVの配置とアーチ ---------- */
+@media (max-width: 760px) {
+  .hero {
+    min-height: 0;
+    height: auto;
+    justify-content: flex-start;
+    padding-top: 20px;
+    padding-bottom: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__title {
+    margin: 0 0 12px;
+    font-size: 24px;
+    line-height: 1.6;
+  }
+  .hero__title .line[data-arch] {
+    position: relative;
+    left: 50%;
+    width: max-content;
+    max-width: none;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+  .hero__title .line[data-arch] + .line[data-arch] {
+    transform: translateX(-50%) scaleX(.9);
+    transform-origin: center;
+  }
+}
+
+/* ---------- SPのFVをヘッダー下から画面いっぱいに表示 ---------- */
+@media (max-width: 760px) {
+  .hero {
+    min-height: calc(100svh - 80px);
+    padding: 16px 0 20px;
+  }
+  .hero__inner {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__frame {
+    flex: 1 1 auto;
+    width: 100vw;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+}
+
+/* ---------- SP FV画像を枠いっぱいにし、コピーに沿う浅いアーチにする ---------- */
+@media (max-width: 600px) {
+  .hero__frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 50% 50% 0 0 / 4.5% 4.5% 0 0;
+    background: transparent;
+  }
+  .hero__frame img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+/* SP FVの画像を画面下端まで伸ばし、文字のアーチに合わせる */
+@media (max-width: 760px) {
+  .hero {
+    height: calc(100svh - 80px);
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__frame {
+    border-radius: 50% 50% 0 0 / 5.5% 5.5% 0 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+}
+
+/* frameIn の round 40px が画像のアーチと下端の角丸を上書きしないようSP専用にする */
+@keyframes frameInSp {
+  from { clip-path: inset(35% 28% 0 28% round 40px 40px 0 0); }
+  to { clip-path: inset(0); }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .hero__frame {
+    animation: frameInSp 2.6s .3s cubic-bezier(.2, .8, .2, 1) both;
+    border-radius: 50% 50% 0 0 / 40px 40px 0 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .hero__frame {
+    animation: none;
+    border-radius: 50% 50% 0 0 / 40px 40px 0 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+}
+
+
+/* SP直売所：情報の後にマップ、最後にアクセスCTAを配置 */
+@media (max-width: 760px) {
+  .shop__info { display: contents; }
+  .shop__info h2 { order: 1; width: 100%; margin-bottom: 0; }
+  .shop__info dl { order: 2; width: 100%; margin-bottom: 0; }
+  .shop__map { order: 3; }
+  .shop__map.rv { transition-delay: .3s; }
+  .shop__info > .btn { order: 4; transition-delay: .45s; }
+}
+
+/* SPのセクションCTAはコンテンツ幅の約半分にする */
+@media (max-width: 760px) {
+  main section .btn,
+  .ct-btns .btn {
+    width: 50%;
+    max-width: 100%;
+    min-height: 48px;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    text-align: center;
+  }
+}
+
+/* ヘッダーを除く各ページ内CTAの背景色をオレンジに統一 */
+main section .btn {
+  background-color: var(--orange) !important;
+  color: var(--brown) !important;
+}
+
+/* SPの「農園紹介」は画像を本文より先に配置 */
+@media (max-width: 760px) {
+  .about-page .ab-story .ab-cols { flex-direction: column; }
+  .about-page .ab-story .ab-photos { order: 1; width: 100%; flex: none; }
+  .about-page .ab-story .ab-text { order: 2; width: 100%; flex: none; }
+  .about-page .ab-story .ab-text > h3.rv { transition-delay: .45s; }
+  .about-page .ab-story .ab-text > p.rv:nth-of-type(1) { transition-delay: .6s; }
+  .about-page .ab-story .ab-text > p.rv:nth-of-type(2) { transition-delay: .75s; }
+  .about-page .ab-story .ab-text > p.rv:nth-of-type(3) { transition-delay: .9s; }
+}
+
+
+/* フッター直前CTAの句読点位置でのSP改行 */
+.sp-only-break { display: none; }
+@media (max-width: 760px) {
+  .sp-only-break { display: inline; }
+}
+
+
+/* PC版の直売所紹介は自然な句読点位置で改行し、SP版は自動折り返しに任せる */
+@media (max-width: 760px) {
+  .pc-only-break { display: none; }
+}
